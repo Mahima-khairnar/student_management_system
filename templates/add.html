@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Student</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .duplicate-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 30px;
+            width: 350px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+
+        .duplicate-popup .error-icon {
+            font-size: 50px;
+            color: #e74c3c;
+        }
+
+        .duplicate-popup h2 {
+            color: #333;
+        }
+
+        .duplicate-popup p {
+            color: #d63031;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Add Student Details</h1>
+
+        <form method="POST">
+            <label>Student Name:</label>
+            <input type="text" name="name"
+            placeholder="Enter Name"
+            value="{{ name|default('') }}" required>
+            <br><br>
+
+            <label>Roll Number:</label>
+            <input type="text" name="roll"
+            placeholder="Enter Roll Number" required>
+            <br><br>
+
+            <label>Course:</label>
+            <input type="text" name="course"
+            placeholder="Enter Course"
+            value="{{ course|default('') }}" required>
+            <br><br>
+
+            <button type="submit">Save Student</button>
+        </form>
+
+        <br><br>
+        <a href="/students">View All Students</a>
+    </div>
+
+    {% if duplicate %}
+    <div class="duplicate-popup" id="duplicatePopup">
+        <div class="error-icon">⚠</div>
+        <h2>Oops!</h2>
+        <p>Roll Number Already Exists!</p>
+        <p>Please enter a different Roll Number.</p>
+    </div>
+
+    <script>
+        setTimeout(function() {
+            var popup = document.getElementById("duplicatePopup");
+            if (popup) {
+                popup.remove();
+            }
+        }, 2000);
+    </script>
+    {% endif %}
+
+    {% if request.args.get('added') == '1' %}
+    <div class="success-popup" id="successPopup">
+        <div class="success-tick">✓</div>
+        <h2>Success!</h2>
+        <p>Student Saved Successfully!</p>
+    </div>
+
+    <script>
+        setTimeout(function() {
+            var popup = document.getElementById("successPopup");
+            if (popup) {
+                popup.remove();
+            }
+        }, 2000);
+    </script>
+    {% endif %}
+
+</body>
+</html>

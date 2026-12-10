@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Student</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h2>Update Student Details</h2>
+
+    {% if error %}
+    <div style="color: red; font-weight: bold; margin-bottom: 15px;">
+        {{ error }}
+    </div>
+    {% endif %}
+
+    <form method="POST">
+        <input type="text" name="name"
+        value="{{ student[1] }}" required>
+        <br><br>
+
+        <input type="text" name="roll"
+        value="{{ student[2] }}" required>
+        <br><br>
+
+        <input type="text" name="course"
+        value="{{ student[3] }}" required>
+        <br><br>
+
+        <button type="submit">Update Student</button>
+    </form>
+
+    {% if request.args.get('updated') == '1' %}
+    <div class="success-popup" id="successPopup">
+        <div class="success-tick">✓</div>
+        <h2>Success!</h2>
+        <p>Student Updated Successfully!</p>
+    </div>
+
+    <script>
+        window.onload = function() {
+            setTimeout(function() {
+                var popup = document.getElementById("successPopup");
+                if (popup) {
+                    popup.style.display = "none";
+                }
+            }, 2000);
+        };
+    </script>
+    {% endif %}
+</body>
+</html>

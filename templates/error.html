@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Duplicate Roll Number</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .error-card {
+            background: white;
+            width: 350px;
+            padding: 35px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+        }
+
+        .error-icon {
+            font-size: 55px;
+            color: #e74c3c;
+        }
+
+        .error-message {
+            background: #ffeaea;
+            color: #d63031;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .back-btn {
+            background: #343a40;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 7px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="error-card">
+    <div class="error-icon">⚠</div>
+    <h2>Oops! Duplicate Roll Number</h2>
+    <p>This Roll Number already exists.</p>
+
+    <div class="error-message">
+        Roll Number Already Exists!
+    </div>
+
+    <p>Please try another Roll Number.</p>
+    <a href="/add" class="back-btn">Go Back</a>
+</div>
+
+<script>
+    setTimeout(function() {
+        window.location.href = "/add?duplicate=1";
+    }, 2000);
+</script>
+
+</body>
+</html>

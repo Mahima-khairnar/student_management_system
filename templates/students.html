@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student List</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h2>All Students</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Roll Number</th>
+            <th>Course</th>
+            <th>Action</th>
+        </tr>
+
+        {% for student in students %}
+        <tr>
+            <td>{{ student[0] }}</td>
+            <td>{{ student[1] }}</td>
+            <td>{{ student[2] }}</td>
+            <td>{{ student[3] }}</td>
+            <td>
+                <a href="/update/{{ student[0] }}" class="update-btn">Update</a>
+
+                <a href="/delete/{{ student[0] }}"
+                   class="delete-btn"
+                   onclick="openDeleteModal(this.href); return false;">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <br>
+    <a href="/add">Add Another Student</a>
+    <br><br>
+    <a href="/">Home</a>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="modal">
+        <div class="modal-content">
+            <h2>Confirm Delete</h2>
+            <p>Are you sure you want to delete this student?</p>
+
+            <button id="confirmDeleteBtn" class="delete-btn">
+                Yes, Delete
+            </button>
+
+            <button onclick="closeDeleteModal()" class="cancel-btn">
+                Cancel
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let deleteUrl = "";
+
+        function openDeleteModal(url) {
+            deleteUrl = url;
+            document.getElementById("deleteModal").style.display = "flex";
+        }
+
+        function closeDeleteModal() {
+            document.getElementById("deleteModal").style.display = "none";
+        }
+
+        document.getElementById("confirmDeleteBtn").onclick = function() {
+            window.location.href = deleteUrl;
+        };
+    </script>
+
+    {% if request.args.get('deleted') == '1' or request.args.get('updated') == '1' or request.args.get('added') == '1' %}
+    <div class="success-popup" id="successPopup">
+        <div class="success-tick">✓</div>
+        <h2>Success!</h2>
+
+        {% if request.args.get('added') == '1' %}
+            <p>Student Saved Successfully!</p>
+        {% elif request.args.get('updated') == '1' %}
+            <p>Student Updated Successfully!</p>
+        {% else %}
+            <p>Student Deleted Successfully!</p>
+        {% endif %}
+    </div>
+
+    <script>
+        setTimeout(function() {
+            document.getElementById("successPopup").style.display = "none";
+        }, 2000);
+    </script>
+    {% endif %}
+
+</body>
+</html>
